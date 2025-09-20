@@ -21,12 +21,10 @@ export class CombatScene extends BaseScene {
   }
 
   protected setupScene(): void {
-    // Create combat zone background
     this.add.tileSprite(0, 0, GAME_CONSTANTS.CANVAS_WIDTH, GAME_CONSTANTS.CANVAS_HEIGHT, 'combat-zone-bg')
       .setOrigin(0)
       .setAlpha(0.3);
 
-    // Create player
     const playerPos = this.sceneData.playerPosition || { x: GAME_CONSTANTS.CANVAS_CENTER_X, y: 500 };
     this.player = new Player(this, playerPos.x, playerPos.y, {
       health: this.sceneData.playerHealth || 100,
@@ -35,19 +33,11 @@ export class CombatScene extends BaseScene {
       stats: this.sceneData.playerStats || { weapon: 0, shield: 0, strength: 0, points: 0 }
     });
 
-    // Create initial enemies
     this.createInitialEnemies();
-
-    // Start enemy spawn timer
     this.startEnemySpawning();
-
-    // Create portal back to home only
     this.createPortal();
-
-    // Create UI
     this.createCombatUI();
 
-    // Scene description
     this.add.text(GAME_CONSTANTS.CANVAS_CENTER_X, 50, 'COMBAT SUBNET - Defeat All Enemies', {
       fontSize: '20px',
       color: '#ffffff'
@@ -59,14 +49,12 @@ export class CombatScene extends BaseScene {
       align: 'center'
     }).setOrigin(0.5);
 
-    // Victory Zone Timer Header (top right)
     this.add.text(990, 20, 'Victory Zone Timer', {
       fontSize: '16px',
       color: '#ffffff',
       fontStyle: 'bold'
     }).setOrigin(1, 0);
 
-    // Timer display (below header)
     this.timerText = this.add.text(990, 45, '', {
       fontSize: '14px',
       color: '#f39c12'
@@ -370,16 +358,14 @@ export class CombatScene extends BaseScene {
   }
 
   private gameOver(): void {
-    this.combatText.setText('Game Over! Returning to Home...');
+    this.combatText.setText('Game Over! Returning to Start Menu...');
+
+    // Stop and reset the game timer
+    const gameTimer = GameTimer.getInstance();
+    gameTimer.reset();
 
     this.time.delayedCall(3000, () => {
-      this.transitionToScene('HomeScene', {
-        ...this.sceneData,
-        playerPosition: { x: 500, y: 300 },
-        playerHealth: GAME_CONSTANTS.PLAYER_MAX_HEALTH, // Respawn with full health
-        playerInventory: {}, // Lose inventory on death
-        playerStats: { weapon: 0, shield: 0, strength: 0, points: 0 } // Reset stats on death
-      });
+      this.transitionToScene('StartMenuScene', {});
     });
   }
 
@@ -442,23 +428,21 @@ export class CombatScene extends BaseScene {
         color: '#ffffff'
       }).setOrigin(0.5);
 
-      const returnText = this.add.text(500, 280, 'Returning to Home Base in 5 seconds...', {
+      const returnText = this.add.text(500, 280, 'Returning to Start Menu in 5 seconds...', {
         fontSize: '14px',
         color: '#95a5a6'
       }).setOrigin(0.5);
 
-      this.timerText.setText('Mission Failed - Returning Home');
+      this.timerText.setText('Mission Failed - Returning to Start Menu');
       this.timerText.setColor('#ff0000');
 
-      // Return to home after 5 seconds
+      // Reset game timer
+      const gameTimer = GameTimer.getInstance();
+      gameTimer.reset();
+
+      // Return to start menu after 5 seconds
       this.time.delayedCall(5000, () => {
-        this.transitionToScene('HomeScene', {
-          ...this.sceneData,
-          playerPosition: { x: 500, y: 300 },
-          playerHealth: GAME_CONSTANTS.PLAYER_MAX_HEALTH,
-          playerInventory: {},
-          playerStats: { weapon: 0, shield: 0, strength: 0, points: 0 } // Reset on failure
-        });
+        this.transitionToScene('StartMenuScene', {});
       });
       return;
     }

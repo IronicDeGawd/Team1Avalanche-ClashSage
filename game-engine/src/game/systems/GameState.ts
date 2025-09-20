@@ -63,7 +63,8 @@ export class GameStateManager {
         health: 100,
         inventory: {},
         position: { x: 400, y: 300 },
-        isAlive: true
+        isAlive: true,
+        stats: { weapon: 0, shield: 0, strength: 0, points: 0 }
       },
       session: {
         sessionId: this.generateSessionId(),

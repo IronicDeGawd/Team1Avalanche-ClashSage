@@ -2,12 +2,15 @@ import Phaser from 'phaser';
 import { AssetLoader } from '../assets/AssetLoader';
 import { GameStateManager } from '../systems/GameState';
 import { StatBars } from '../ui/StatBars';
+import { PlayerStats } from '../systems/Player';
 
 export interface SceneData {
   playerHealth?: number;
   playerInventory?: { [key: string]: number };
   playerPosition?: { x: number; y: number };
+  playerStats?: PlayerStats;
   fromScene?: string;
+  autoTransfer?: boolean;
 }
 
 export abstract class BaseScene extends Phaser.Scene {
@@ -34,8 +37,7 @@ export abstract class BaseScene extends Phaser.Scene {
   }
 
   protected createStatBars(): void {
-    // Only create stat bars for game scenes (not boot scene)
-    if (this.scene.key !== 'BootScene') {
+    if (this.scene.key !== 'BootScene' && this.scene.key !== 'StartMenuScene') {
       this.statBars = new StatBars(this);
     }
   }

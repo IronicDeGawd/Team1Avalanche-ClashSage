@@ -1,4 +1,5 @@
 import { BootScene } from './BootScene';
+import { StartMenuScene } from './StartMenuScene';
 import { HomeScene } from './HomeScene';
 import { MiningScene } from './MiningScene';
 import { ForgeScene } from './ForgeScene';
@@ -12,6 +13,7 @@ export class SceneRegistry {
   static getAllScenes(): Array<new () => Phaser.Scene> {
     return [
       BootScene,
+      StartMenuScene,
       HomeScene,
       MiningScene,
       ForgeScene,
@@ -26,6 +28,7 @@ export class SceneRegistry {
   static getSceneKeys(): string[] {
     return [
       'BootScene',
+      'StartMenuScene',
       'HomeScene',
       'MiningScene',
       'ForgeScene',
@@ -46,12 +49,13 @@ export class SceneRegistry {
    */
   static getSceneTransitions(): Record<string, string[]> {
     return {
-      BootScene: ['HomeScene'],
+      BootScene: ['StartMenuScene'],
+      StartMenuScene: ['HomeScene'],
       HomeScene: ['MiningScene', 'ForgeScene', 'CombatScene', 'VictoryScene'],
-      MiningScene: ['HomeScene', 'ForgeScene'],
-      ForgeScene: ['HomeScene', 'CombatScene'],
-      CombatScene: ['HomeScene', 'VictoryScene'],
-      VictoryScene: ['HomeScene']
+      MiningScene: ['HomeScene', 'ForgeScene', 'StartMenuScene'],
+      ForgeScene: ['HomeScene', 'CombatScene', 'StartMenuScene'],
+      CombatScene: ['HomeScene', 'VictoryScene', 'StartMenuScene'],
+      VictoryScene: ['StartMenuScene']
     };
   }
 

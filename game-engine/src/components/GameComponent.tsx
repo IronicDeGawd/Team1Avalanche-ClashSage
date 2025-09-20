@@ -112,27 +112,8 @@ export default function GameComponent() {
         </div>
       </div>
 
-      {/* Game Info Panel */}
-      <div className="absolute bottom-4 left-4 bg-slate-800/90 backdrop-blur-sm rounded-lg p-4 max-w-sm">
-        <h3 className="text-white font-bold mb-2">Current Objectives</h3>
-        <ul className="text-gray-300 text-sm space-y-1">
-          <li>• Explore different subnets via portals</li>
-          <li>• Mine ore blocks in Mining subnet</li>
-          <li>• Craft weapons in Forge subnet</li>
-          <li>• Battle enemies in Combat subnet</li>
-          <li>• Survive the Victory subnet</li>
-        </ul>
-      </div>
-
-      {/* Controls Info */}
-      <div className="absolute bottom-4 right-4 bg-slate-800/90 backdrop-blur-sm rounded-lg p-4">
-        <h3 className="text-white font-bold mb-2">Controls</h3>
-        <div className="text-gray-300 text-sm space-y-1">
-          <div><span className="text-white font-mono bg-slate-700 px-1 rounded">WASD</span> Move</div>
-          <div><span className="text-white font-mono bg-slate-700 px-1 rounded">SPACE</span> Interact</div>
-          <div><span className="text-white">Portals</span> Travel</div>
-        </div>
-      </div>
+      
+      
     </div>
   );
 }

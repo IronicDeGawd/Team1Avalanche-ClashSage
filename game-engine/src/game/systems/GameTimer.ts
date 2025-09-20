@@ -1,3 +1,5 @@
+import { SceneData } from '../scenes/BaseScene';
+
 export interface GameTimerEvents {
   onTick: (timeRemaining: number) => void;
   onComplete: () => void;
@@ -27,8 +29,27 @@ export class GameTimer {
   static reset(): void {
     if (GameTimer.instance) {
       GameTimer.instance.stop();
-      GameTimer.instance = null as any;
+      GameTimer.instance = undefined as unknown as GameTimer;
     }
+  }
+
+  reset(): void {
+    this.stop();
+    this.startTime = 0;
+    this.isActive = false;
+    this.events = {};
+  }
+
+  startTimer(): void {
+    this.start({
+      onComplete: () => {
+        // Timer completed - Victory zone is accessible
+        console.log('Victory zone timer completed - auto-transfer enabled');
+      },
+      onWarning: (timeRemaining) => {
+        console.log(`Warning: ${this.formatTime(timeRemaining)} until Victory zone auto-transfer`);
+      }
+    });
   }
 
   start(events?: Partial<GameTimerEvents>): void {
@@ -78,8 +99,6 @@ export class GameTimer {
     if (this.events.onComplete) {
       this.events.onComplete();
     }
-
-    console.log('Game timer completed: Victory zone is now accessible');
   }
 
   private autoTransferToVictoryZone(): void {
@@ -89,7 +108,7 @@ export class GameTimer {
       console.log('Auto-transferring to Victory zone');
 
       // Get player data from current scene if available
-      const sceneData = (currentScene as any).sceneData || {};
+      const sceneData = (currentScene as { sceneData?: SceneData }).sceneData || {};
 
       currentScene.scene.start('VictoryScene', {
         ...sceneData,

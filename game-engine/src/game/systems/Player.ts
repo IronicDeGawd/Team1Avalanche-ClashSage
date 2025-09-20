@@ -53,7 +53,6 @@ export class Player {
       COLORS.PLAYER
     );
 
-    // Set player depth to ensure it appears above other game objects
     this.sprite.setDepth(100);
 
     this.scene.physics.add.existing(this.sprite);
@@ -76,8 +75,6 @@ export class Player {
     if (!this.state.isAlive) return;
 
     this.body.setVelocity(0);
-
-    // WASD or Arrow key movement
     if (this.cursors.left.isDown || this.wasdKeys.A.isDown) {
       this.body.setVelocityX(-GAME_CONSTANTS.PLAYER_SPEED);
     } else if (this.cursors.right.isDown || this.wasdKeys.D.isDown) {
@@ -96,12 +93,11 @@ export class Player {
     this.state.position.y = this.sprite.y;
   }
 
-  // Health management
   takeDamage(amount: number): void {
     this.state.health = Math.max(0, this.state.health - amount);
     if (this.state.health <= 0) {
       this.state.isAlive = false;
-      this.sprite.setFillStyle(0x888888); // Gray out when dead
+      this.sprite.setFillStyle(0x888888);
     }
   }
 
@@ -113,7 +109,6 @@ export class Player {
     }
   }
 
-  // Inventory management
   addToInventory(item: string, quantity: number = 1): void {
     this.state.inventory[item] = (this.state.inventory[item] || 0) + quantity;
   }
@@ -133,7 +128,6 @@ export class Player {
     return (this.state.inventory[item] || 0) >= quantity;
   }
 
-  // Collision detection
   checkCollisionWith(target: Phaser.GameObjects.GameObject): boolean {
     return this.scene.physics.overlap(this.sprite, target);
   }
@@ -142,12 +136,10 @@ export class Player {
     return Phaser.Math.Distance.Between(this.sprite.x, this.sprite.y, x, y);
   }
 
-  // Input detection
   isSpacePressed(): boolean {
     return Phaser.Input.Keyboard.JustDown(this.spaceKey);
   }
 
-  // Getters
   getSprite(): Phaser.GameObjects.Rectangle {
     return this.sprite;
   }
@@ -164,7 +156,6 @@ export class Player {
     return this.body.velocity.x !== 0 || this.body.velocity.y !== 0;
   }
 
-  // Setters
   setPosition(x: number, y: number): void {
     this.sprite.setPosition(x, y);
     this.state.position = { x, y };
@@ -186,19 +177,18 @@ export class Player {
     }
   }
 
-  // Stat management methods
   addWeaponStat(amount: number = 1): void {
-    const maxWeapon = 10; // Maximum weapon level
+    const maxWeapon = 10;
     this.state.stats.weapon = Math.min(maxWeapon, this.state.stats.weapon + amount);
   }
 
   addShieldStat(amount: number = 1): void {
-    const maxShield = 10; // Maximum shield level
+    const maxShield = 10;
     this.state.stats.shield = Math.min(maxShield, this.state.stats.shield + amount);
   }
 
   addStrengthStat(amount: number = 1): void {
-    const maxStrength = 10; // Maximum strength level
+    const maxStrength = 10;
     this.state.stats.strength = Math.min(maxStrength, this.state.stats.strength + amount);
   }
 
@@ -211,7 +201,7 @@ export class Player {
   }
 
   hasMinimumPointsForVictory(): boolean {
-    return this.state.stats.points >= 100; // Minimum 100 points needed
+    return this.state.stats.points >= 100;
   }
 
   destroy(): void {
