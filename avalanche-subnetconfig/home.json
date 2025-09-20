@@ -1,0 +1,75 @@
+{
+  "chainid": 43214,
+  "contracts": [
+    "PlayerRegistry",
+    "GasSponsorship",
+    "TeleportHub"
+  ],
+  "description": "Home subnet for Subnet Saga - handles player registration, session management, and teleportation hub",
+  "genesis": {
+    "alloc": {
+      "8db97c7cece249c2b98bdc0226cc4c2a57bf52fc": {
+        "balance": "0x295BE96E64066972000000"
+      }
+    },
+    "coinbase": "0x0000000000000000000000000000000000000000",
+    "config": {
+      "allowfeerecipients": false,
+      "byzantiumblock": 0,
+      "chainid": 43214,
+      "constantinopleblock": 0,
+      "contractdeployerallowlistconfig": {
+        "adminaddresses": [],
+        "blocktimestamp": 0,
+        "enabledaddresses": []
+      },
+      "contractnativeminterconfig": {
+        "adminaddresses": [],
+        "blocktimestamp": 0,
+        "enabledaddresses": []
+      },
+      "eip150block": 0,
+      "eip155block": 0,
+      "eip158block": 0,
+      "feeconfig": {
+        "basefeechangedenominator": 36,
+        "blockgascoststep": 200000,
+        "gaslimit": 15000000,
+        "maxblockgascost": 1000000,
+        "minbasefee": 25000000000,
+        "minblockgascost": 0,
+        "targetblockrate": 2,
+        "targetgas": 15000000
+      },
+      "homesteadblock": 0,
+      "istanbulblock": 0,
+      "muirglacierblock": 0,
+      "petersburgblock": 0,
+      "rewardmanagerconfig": {
+        "adminaddresses": [],
+        "blocktimestamp": 0,
+        "enabledaddresses": []
+      },
+      "subnetevmtimestamp": 0,
+      "txallowlistconfig": {
+        "adminaddresses": [],
+        "blocktimestamp": 0,
+        "enabledaddresses": []
+      }
+    },
+    "difficulty": "0x0",
+    "extradata": "0x",
+    "gaslimit": "0xE4E1C0",
+    "mixhash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce": "0x0",
+    "timestamp": "0x0"
+  },
+  "metricsenabled": true,
+  "metricsuserid": "rbhujxoxcvbzlqiujqtz",
+  "name": "SubnetSaga-Home",
+  "rpcendpoint": "http://localhost:9650/ext/bc/home/rpc",
+  "tokenname": "SAGA",
+  "tokensymbol": "SAGA",
+  "vm": "SubnetEVM",
+  "wsendpoint": "ws://localhost:9650/ext/bc/home/ws"
+}

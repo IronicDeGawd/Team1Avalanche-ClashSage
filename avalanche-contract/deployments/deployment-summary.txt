@@ -1,0 +1,12 @@
+Subnet Saga Contract Deployment Summary
+=======================================
+Deployment Time: Sun Sep 21 04:16:29 IST 2025
+Successful Deployments: 0/5
+
+Results:
+❌ Home Subnet: FAILED\n❌ Mining Subnet: FAILED\n❌ Forge Subnet: FAILED\n❌ Combat Subnet: FAILED\n❌ Victory Subnet: FAILED\n
+
+Configuration:
+- Teleporter Address: 0x253b2784c75e510dD0fF1da844684a1aC0aa5fcf
+- Private Key: 0x56289e99...8027
+- Working Directory: /Users/adityasrivastava/Documents/Projects/avalanche-Team1/game-page/avalanche-contract

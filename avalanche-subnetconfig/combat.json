@@ -1,0 +1,73 @@
+{
+  "name": "SubnetSaga-Combat",
+  "chainId": 43217,
+  "tokenName": "BATTLE",
+  "tokenSymbol": "BATTLE",
+  "vm": "SubnetEVM",
+  "genesis": {
+    "config": {
+      "chainId": 43217,
+      "homesteadBlock": 0,
+      "eip150Block": 0,
+      "eip155Block": 0,
+      "eip158Block": 0,
+      "byzantiumBlock": 0,
+      "constantinopleBlock": 0,
+      "petersburgBlock": 0,
+      "istanbulBlock": 0,
+      "muirGlacierBlock": 0,
+      "subnetEVMTimestamp": 0,
+      "feeConfig": {
+        "gasLimit": 15000000,
+        "targetBlockRate": 2,
+        "minBaseFee": 25000000000,
+        "targetGas": 15000000,
+        "baseFeeChangeDenominator": 36,
+        "minBlockGasCost": 0,
+        "maxBlockGasCost": 1000000,
+        "blockGasCostStep": 200000
+      },
+      "allowFeeRecipients": false,
+      "contractDeployerAllowListConfig": {
+        "blockTimestamp": 0,
+        "adminAddresses": [],
+        "enabledAddresses": []
+      },
+      "contractNativeMinterConfig": {
+        "blockTimestamp": 0,
+        "adminAddresses": [],
+        "enabledAddresses": []
+      },
+      "rewardManagerConfig": {
+        "blockTimestamp": 0,
+        "adminAddresses": [],
+        "enabledAddresses": []
+      },
+      "txAllowListConfig": {
+        "blockTimestamp": 0,
+        "adminAddresses": [],
+        "enabledAddresses": []
+      }
+    },
+    "nonce": "0x0",
+    "timestamp": "0x0",
+    "extraData": "0x",
+    "gasLimit": "0xE4E1C0",
+    "difficulty": "0x0",
+    "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "coinbase": "0x0000000000000000000000000000000000000000",
+    "alloc": {
+      "8db97C7cEcE249c2b98bDC0226Cc4C2A57BF52FC": {
+        "balance": "0x295BE96E64066972000000"
+      }
+    }
+  },
+  "description": "Combat subnet for Subnet Saga - handles battle mechanics, combat logging, and points management",
+  "contracts": [
+    "CombatLogger",
+    "PointsManager",
+    "BattleVerifier"
+  ],
+  "rpcEndpoint": "http://localhost:9653/ext/bc/combat/rpc",
+  "wsEndpoint": "ws://localhost:9653/ext/bc/combat/ws"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "subnet-saga-contracts",
+  "version": "1.0.0",
+  "description": "Smart contracts for Subnet Saga cross-chain survival game",
+  "main": "index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:home": "hardhat run scripts/deploy.js --network homeSubnet",
+    "deploy:mining": "hardhat run scripts/deploy.js --network miningSubnet",
+    "deploy:forge": "hardhat run scripts/deploy.js --network forgeSubnet",
+    "deploy:combat": "hardhat run scripts/deploy.js --network combatSubnet",
+    "deploy:victory": "hardhat run scripts/deploy.js --network victorySubnet",
+    "deploy:all": "./scripts/deploy-all-contracts.sh",
+    "deploy:contracts": "./scripts/deploy-all-contracts.sh",
+    "verify:deployment": "hardhat run scripts/verify-deployment.js",
+    "interact": "hardhat run scripts/interact.js",
+    "verify": "hardhat verify",
+    "clean": "hardhat clean",
+    "size": "hardhat size-contracts",
+    "coverage": "hardhat coverage",
+    "lint": "solhint 'contracts/**/*.sol'",
+    "format": "prettier --write 'contracts/**/*.sol'"
+  },
+  "keywords": [
+    "solidity",
+    "ethereum",
+    "avalanche",
+    "subnet",
+    "gaming",
+    "cross-chain",
+    "teleporter"
+  ],
+  "author": "Subnet Saga Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "@nomiclabs/hardhat-waffle": "^2.0.6",
+    "@nomicfoundation/hardhat-chai-matchers": "^1.0.6",
+    "@nomicfoundation/hardhat-network-helpers": "^1.0.9",
+    "@typechain/hardhat": "^6.1.6",
+    "@typechain/ethers-v5": "^10.2.1",
+    "hardhat": "^2.22.0",
+    "hardhat-gas-reporter": "^1.0.9",
+    "hardhat-contract-sizer": "^2.10.0",
+    "solidity-coverage": "^0.8.5",
+    "solhint": "^4.0.0",
+    "prettier": "^3.0.0",
+    "prettier-plugin-solidity": "^1.2.0",
+    "chai": "^4.3.10",
+    "ethereum-waffle": "^4.0.10"
+  },
+  "dependencies": {
+    "@avalabs/avalanchejs": "^5.0.0",
+    "@openzeppelin/contracts": "^4.9.3",
+    "ethers": "^5.7.2",
+    "dotenv": "^16.3.1"
+  }
+}
