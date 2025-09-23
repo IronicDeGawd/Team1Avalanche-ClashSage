@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* World Hopper Forge Gaming Design System - New Color Theme */
+
+@layer base {
+  :root {
+    /* Core Color Palette - CSS Custom Properties */
+    --black: 0 0% 0%;           /* #000000 - Pure black */
+    --white: 0 100% 100%;       /* #FFFEFE - Off white */
+    --red-crayola: 348 85% 47%; /* #dc143c - Crimson red */
+    --crimson: 348 85% 47%;     /* #dc143c - Crimson red */
+    --orange-peel: 24 100% 50%; /* #ff6a00 - Orange */
+
+    /* Semantic Color Mapping */
+    --background: var(--white);
+    --foreground: var(--black);
+
+    --card: var(--white);
+    --card-foreground: var(--black);
+
+    --popover: var(--white);
+    --popover-foreground: var(--black);
+
+    /* Brand Colors */
+    --primary: var(--red-crayola);     /* Primary brand color */
+    --primary-foreground: var(--white);
+
+    --secondary: var(--crimson);       /* Secondary brand color */
+    --secondary-foreground: var(--white);
+
+    --muted: 0 0% 95%;                 /* Light gray for muted elements */
+    --muted-foreground: 0 0% 45%;
+
+    --accent: var(--orange-peel);      /* Accent/CTA color */
+    --accent-foreground: var(--black);
+
+    --destructive: var(--crimson);
+    --destructive-foreground: var(--white);
+
+    --border: 0 0% 85%;
+    --input: var(--white);
+    --ring: var(--red-crayola);
+
+    /* Footer specific */
+    --footer-background: var(--black);
+    --footer-foreground: var(--white);
+
+    --radius: 0.75rem;
+    
+    /* Custom Gradients using new color palette */
+    --gradient-hero: linear-gradient(180deg, #dc143c 0%, #ff6a00 70%);
+    --gradient-card: linear-gradient(145deg, #FFFEFE 0%, #f5f5f5 100%);
+    --gradient-pricing-1: linear-gradient(135deg, #dc143c 0%, #ff6a00 100%);
+    --gradient-pricing-2: linear-gradient(135deg, #ff6a00 0%, #dc143c 100%);
+    --gradient-pricing-3: linear-gradient(135deg, #dc143c 0%, #ff6a00 100%);
+    
+    /* Multi-color gradients */
+    --gradient-top: linear-gradient(0deg, #000000, #FFFEFE, #F41D55, #D81A46, #FFA93E);
+    --gradient-right: linear-gradient(90deg, #000000, #FFFEFE, #F41D55, #D81A46, #FFA93E);
+    --gradient-bottom: linear-gradient(180deg, #000000, #FFFEFE, #F41D55, #D81A46, #FFA93E);
+    --gradient-left: linear-gradient(270deg, #000000, #FFFEFE, #F41D55, #D81A46, #FFA93E);
+    --gradient-top-right: linear-gradient(45deg, #000000, #FFFEFE, #F41D55, #D81A46, #FFA93E);
+    --gradient-bottom-right: linear-gradient(135deg, #000000, #FFFEFE, #F41D55, #D81A46, #FFA93E);
+    --gradient-top-left: linear-gradient(225deg, #000000, #FFFEFE, #F41D55, #D81A46, #FFA93E);
+    --gradient-bottom-left: linear-gradient(315deg, #000000, #FFFEFE, #F41D55, #D81A46, #FFA93E);
+    --gradient-radial: radial-gradient(#000000, #FFFEFE, #F41D55, #D81A46, #FFA93E);
+    
+    /* Glows for energetic mood */
+    --glow-red: 0 0 20px hsl(var(--red-crayola) / 0.5);
+    --glow-crimson: 0 0 20px hsl(var(--crimson) / 0.5);
+    --glow-orange: 0 0 20px hsl(var(--orange-peel) / 0.5);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Mode - Using new color palette */
+    --background: var(--black);
+    --foreground: var(--white);
+
+    --card: 0 0% 10%;           /* Very dark gray for cards */
+    --card-foreground: var(--white);
+
+    --popover: 0 0% 10%;
+    --popover-foreground: var(--white);
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent-foreground: var(--white);
+
+    --border: 0 0% 25%;
+    --input: 0 0% 15%;
+
+    /* Footer stays black in both modes */
+    --footer-background: var(--black);
+    --footer-foreground: var(--white);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Brand font utilities */
+  .font-brand-pixel {
+    font-family: 'Pixelify Sans', system-ui, -apple-system, sans-serif;
+  }
+  .font-brand-script {
+    font-family: 'Playwrite DE Grund', ui-serif, Georgia, serif;
+  }
+
+  /* Typography with new color glows */
+  .text-neon-glow {
+    text-shadow: var(--glow-orange);
+  }
+
+  .text-red-glow {
+    text-shadow: var(--glow-red);
+  }
+
+  .text-crimson-glow {
+    text-shadow: var(--glow-crimson);
+  }
+
+  /* Pixel Art Effects */
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+  }
+
+  /* Floating Animation */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Pulse Glow */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: var(--glow-orange); }
+    50% { box-shadow: var(--glow-orange), var(--glow-red); }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Neon Border */
+  .neon-border {
+    border: 1px solid hsl(var(--primary));
+    box-shadow: var(--glow-red);
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--secondary));
+  }
+}
